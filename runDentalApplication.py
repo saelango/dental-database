@@ -9,14 +9,6 @@ def usage():
     sys.exit(-1)
 # end usage
 
-# The three Python functions that for Lab4 should appear below.
-# Write those functions, as described in Lab4 Section 4 (and Section 5,
-# which describes the Stored Function used by the third Python function).
-#
-# Write the tests of those function in main, as described in Section 6
-# of Lab4.
-
-
  # countNumberOfPatients (myConn, theDentistID):
  # The visits table tells us about visits made by a patient (patientID) to a dentist (dentistID).
  #
@@ -27,14 +19,8 @@ def usage():
  # based onthe number of different patient values that appears in the visits table.
  #
  # countNumberOfPatients returns that value.
- #
- # For more details, including error handling and return codes, see the Lab4 pdf.
 
 def countNumberOfPatients (myConn, theDentistID):
-
-    # Python function to be supplied by students
-
-    # MY CODE START
 
     try:
         myCursor = myConn.cursor()
@@ -72,16 +58,10 @@ def countNumberOfPatients (myConn, theDentistID):
 # Other values of toothSize are errors.
 #
 # emphasizeToothSide should return the number of teeth whose toothName values were updated.
-#
-# For more details, including error handling, see the Lab4 pdf.
 
 def emphasizeToothSide (myConn, toothSide):
     
     # Python function to be supplied by students
-    # You'll need to figure out value to return.
-
-    # MY CODE START
-
     try:
         myCursor = myConn.cursor()
 
@@ -104,8 +84,6 @@ def emphasizeToothSide (myConn, toothSide):
         myCursor.close()
         return -1 # errors lead to a return of -1
 
-    # MY CODE END
-
 # end emphasizeToothSide
 
 
@@ -119,21 +97,15 @@ def emphasizeToothSide (myConn, toothSide):
 # for the database connection, which is not a parameter for the Stored Function), and it returns
 # an integer.
 #
-# Section 5 of the Lab4 tells you which visits to cancel and explains the integer value
-# that cancelSomeVisitsFunction returns.  The cancelSomeVisits Python function returns the
+# The cancelSomeVisits Python function returns the
 # the same integer value that the cancelSomeVisitsFunction Stored Function returns.
 #
 # cancelSomeVisitsFunction doesn’t print anything.  The cancelSomeVisits function must only
 # invoke the Stored Function cancelSomeVisitsFunction, which does all of the work for this part
 # of the assignment; cancelSomeVisits should not do any of the work itself.
-#
-# For more details, see the Lab4 pdf.
+
 
 def cancelSomeVisits (myConn, maxVisitCancellations):
-
-# We're giving you the code for cancelSomeVisits, but you'll have to write the
-# Stored Function cancelSomeVisitsFunction yourselves in a PL/pgSQL file named
-# cancelSomeVisitsFunctionFunction.pgsql
         
     try:
         myCursor = myConn.cursor()
@@ -181,9 +153,6 @@ def main():
     # You may use a Python method to help you do the printing.
 
 
-    # MY CODE START
-
-    # testing as mentioned in lab pdf
     dentistids = [11, 17, 44, 66]
 
     # testing each dentist id in list
@@ -193,7 +162,7 @@ def main():
             print(f"Number of patients for dentist {dentistID} is {outcome} patients\n")
         else:
             print(f"The dentist with dentistID {dentistID} does not exist.\n")
-    # MY CODE END
+
 
 
 
@@ -202,8 +171,6 @@ def main():
     # You may use a Python method to help you do the printing.
  
 
-    # MY CODE START
-    # testing as mentioned in lab pdf
     toothsides = ['L', 'R', 'C']
 
     # testing each tooth side in list
@@ -213,15 +180,14 @@ def main():
             print(f"Number of teeth whose toothName values for {i} were updated by {outcome}\n")
         else:
             print(f"Tooth side can only be L or R\n")
-    # MY CODE END
+
 
  
     # Perform tests of cancelSomeVisits, as described in Section 6 of Lab4,
     # Print their outputs (including error outputs) here, not in cancelSomeVisits.
     # You may use a Python method to help you do the printing.
   
-    # MY CODE START
-    # testing as mentioned in lab pdf
+
     cancellations = [2, 4, 3, 1]
     # testing each tooth side in list
     for i in cancellations:
@@ -230,7 +196,7 @@ def main():
             print(f"Number of visits cancelled for maxVisitsCancellations value {i} is {outcome}\n")
         else:
             print(f"Error: Cancelation for maxVisitCancellations value {i} failed or another error occurred.\n")
-    # MY CODE END
+
   
     myConn.close()
     sys.exit(0)
